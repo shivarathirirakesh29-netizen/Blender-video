@@ -10,14 +10,15 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Install Blender & FFmpeg
+      - name: Install Blender, FFmpeg & Virtual Display
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg
+          sudo apt-get install -y blender ffmpeg libegl1 libgles2 libgl1-mesa-dri xvfb
 
       - name: Run Blender Script
         run: |
-          blender --background --python-exit-code 1 --python Scene.py
+          mkdir -p frames
+          xvfb-run -a blender --background --python-exit-code 1 --python Scene.py
           ffmpeg -y -framerate 30 -i frames/frame_%04d.png -c:v libx264 -pix_fmt yuv420p output.mp4
           ls -lh
 
