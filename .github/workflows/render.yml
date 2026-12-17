@@ -18,6 +18,7 @@ jobs:
       - name: Run Blender Script
         run: |
           blender --background --python-exit-code 1 --python Scene.py
+          ffmpeg -y -framerate 30 -i frames/frame_%04d.png -c:v libx264 -pix_fmt yuv420p output.mp4
           ls -lh
 
       - name: Upload Rendered Video
