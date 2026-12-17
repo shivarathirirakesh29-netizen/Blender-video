@@ -16,10 +16,9 @@ scene.frame_end = 150  # 5-second test clip (150 frames)
 # Render Engine Setup (Fast CPU rendering on GitHub Actions)
 scene.render.engine = 'BLENDER_EEVEE'
 scene.eevee.taa_render_samples = 16
-scene.render.image_settings.file_format = 'FFMPEG'
-scene.render.ffmpeg.format = 'MPEG4'
-scene.render.ffmpeg.codec = 'H264'
-scene.render.filepath = os.path.join(os.getcwd(), 'output.mp4')
+scene.render.image_settings.file_format = 'PNG'
+scene.render.filepath = os.path.join(os.getcwd(), 'frames', 'frame_')
+
 
 
 
