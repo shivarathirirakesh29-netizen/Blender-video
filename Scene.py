@@ -1,5 +1,7 @@
 import bpy
-import math
+import math 
+import os
+
 
 # 1. Reset Scene
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -17,7 +19,11 @@ scene.eevee.taa_render_samples = 16
 scene.render.image_settings.file_format = 'FFMPEG'
 scene.render.ffmpeg.format = 'MPEG4'
 scene.render.ffmpeg.codec = 'H264'
-scene.render.filepath = '//output.mp4'
+scene.render.filepath = os.path.join(os.getcwd(), 'output.mp4')
+
+
+
+
 
 # 2. Dark Submarine Background
 world = bpy.data.worlds.new("SubWorld")
