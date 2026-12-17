@@ -17,11 +17,12 @@ jobs:
 
       - name: Run Blender Script
         run: |
-          blender --background --python Scene.py
+          blender --background --python-exit-code 1 --python Scene.py
+          ls -lh
 
       - name: Upload Rendered Video
         uses: actions/upload-artifact@v4
         with:
           name: blender-output-video
-          path: "*.mp4"
+          path: "**/*.mp4"
           
