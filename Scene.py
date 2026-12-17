@@ -187,3 +187,4 @@ bpy.ops.object.light_add(type='AREA', location=(1.8, 0.2, 2.8), rotation=(math.r
 key_light = bpy.context.active_object
 key_light.data.energy = 80
 key_light.data.color = (0.75, 0.88, 1.0)
+bpy.ops.render.render(animation=True)
